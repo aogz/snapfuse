@@ -2,6 +2,10 @@
 
 A Loom-style screen recording extension for [Webfuse](https://www.webfuse.com). Record your screen with camera overlay, preview instantly, and download — all from a sleek floating popup.
 
+
+https://github.com/user-attachments/assets/791d2cfe-6aa8-449c-8be3-f53c4c463a5a
+
+
 ## Features
 
 - **One-click recording** — Start capturing your screen instantly
