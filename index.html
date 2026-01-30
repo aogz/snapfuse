@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapfuse</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Camera Recording State (fullscreen, outside app-container) -->
+    <div id="camera-recording-state" class="camera-fullscreen hidden">
+        <video id="camera-fullscreen-video" autoplay muted playsinline></video>
+        <!-- Countdown overlay -->
+        <div id="camera-countdown" class="camera-countdown hidden">
+            <span id="camera-countdown-number">3</span>
+        </div>
+        <!-- Recording controls (shown after countdown) -->
+        <div class="camera-overlay-controls">
+            <div class="camera-recording-indicator">
+                <div class="recording-dot"></div>
+                <span id="camera-recording-time" class="recording-time">00:00</span>
+            </div>
+            <button id="camera-stop-btn" class="camera-stop-btn" title="Stop Recording">
+                <span class="material-icons-round">stop</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="app-container" class="app-container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Idle State -->
+            <div id="idle-state" class="state-container">
+                <div class="record-button-container">
+                    <button id="start-record-btn" class="record-btn">
+                        <span class="material-icons-round">fiber_manual_record</span>
+                    </button>
+                    <p class="hint-text">Click to start recording</p>
+                </div>
+                
+                <div class="options-section">
+                    <!-- Camera Option -->
+                    <div class="option-row">
+                        <span class="material-icons-round option-icon">videocam</span>
+                        <span class="option-label">Camera overlay</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="include-camera" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <!-- Camera Shape (only visible when camera is enabled) -->
+                    <div id="camera-options" class="sub-options">
+                        <div class="option-row sub-option">
+                            <span class="material-icons-round option-icon">crop_free</span>
+                            <span class="option-label">Shape</span>
+                            <div class="shape-selector">
+                                <button id="shape-circle" class="shape-btn active" title="Circle">
+                                    <span class="shape-preview circle"></span>
+                                </button>
+                                <button id="shape-rounded" class="shape-btn" title="Rounded Rectangle">
+                                    <span class="shape-preview rounded"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="option-row sub-option">
+                            <span class="material-icons-round option-icon">open_with</span>
+                            <span class="option-label">Position</span>
+                            <div class="position-selector">
+                                <button id="pos-tl" class="pos-btn" title="Top Left">
+                                    <span class="pos-dot"></span>
+                                </button>
+                                <button id="pos-tr" class="pos-btn" title="Top Right">
+                                    <span class="pos-dot"></span>
+                                </button>
+                                <button id="pos-bl" class="pos-btn active" title="Bottom Left">
+                                    <span class="pos-dot"></span>
+                                </button>
+                                <button id="pos-br" class="pos-btn" title="Bottom Right">
+                                    <span class="pos-dot"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audio Option -->
+                    <div class="option-row">
+                        <span class="material-icons-round option-icon">mic</span>
+                        <span class="option-label">Include audio</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="include-audio" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recording State (no camera - minimal UI) -->
+            <div id="recording-state" class="state-container hidden">
+                <div class="recording-indicator">
+                    <div class="recording-dot"></div>
+                    <span class="recording-text">REC</span>
+                    <span id="recording-time" class="recording-time">00:00</span>
+                </div>
+                
+                <div class="preview-wrapper">
+                    <div class="preview-container">
+                        <video id="preview-video" autoplay muted playsinline></video>
+                    </div>
+                </div>
+
+                <div class="recording-controls">
+                    <button id="pause-btn" class="control-btn" title="Pause">
+                        <span class="material-icons-round">pause</span>
+                    </button>
+                    <button id="stop-btn" class="stop-btn" title="Stop Recording">
+                        <span class="material-icons-round">stop</span>
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- Finished State -->
+            <div id="finished-state" class="state-container hidden">
+                <div class="finished-header">
+                    <span class="material-icons-round check-icon">check_circle</span>
+                    <h2>Done!</h2>
+                </div>
+                
+                <div class="preview-container finished-preview">
+                    <video id="playback-video" controls playsinline></video>
+                </div>
+
+                <div class="recording-info">
+                    <span id="final-duration" class="duration-badge">00:00</span>
+                    <span id="file-size" class="size-badge">0 MB</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="download-btn" class="primary-btn">
+                        <span class="material-icons-round">download</span>
+                        Download
+                    </button>
+                    <button id="new-recording-btn" class="secondary-btn">
+                        <span class="material-icons-round">replay</span>
+                        New
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

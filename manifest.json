@@ -1,0 +1,19 @@
+{
+    "name": "Snapfuse",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "short_name": "Snapfuse",
+    "description": "Snap your screen instantly - record, preview, and download",
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "index.html",
+        "default_icon": {
+            "24": "icon.svg"
+        }
+    }
+}
